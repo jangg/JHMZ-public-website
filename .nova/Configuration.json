@@ -1,0 +1,13 @@
+{
+  "index.ignored_file_patterns" : [
+    "configDB.inc",
+    "clicky.inc"
+  ],
+  "workspace.color" : 11,
+  "workspace.name" : "JHMZ pub",
+  "workspace.preview_root" : ".",
+  "workspace.preview_server_allow_external" : false,
+  "workspace.preview_server_port" : 8888,
+  "workspace.preview_type" : "custom",
+  "workspace.preview_url" : "http:\/\/jhmzdev:8888\/"
+}

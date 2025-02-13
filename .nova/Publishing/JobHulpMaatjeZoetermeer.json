@@ -1,0 +1,11 @@
+{
+  "identifier" : "C4F52115-B8FB-4A33-95DF-997F6760140C",
+  "ignoredFilePatterns" : [
+    "configDB.inc"
+  ],
+  "localPath" : ".",
+  "remotePath" : "\/domains\/jobhulpmaatjezoetermeer.nl\/public_html",
+  "remoteURL" : "https:\/\/jobhulpmaatjezoetermeer.nl",
+  "server" : "JHMZ pub",
+  "usesPublishing" : true
+}
