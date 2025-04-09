@@ -107,11 +107,11 @@
               <!-- <li><a href="docs/JobHulpMaatje Zoetermeer jaarverslag 2021.pdf" download="Jaarverslag2021.pdf">Jaarverslag 2021&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
               <li><a href="docs/Financieel-verslag-ANBI-Reliance-2021.pdf" download="Financieelverslag2021.pdf">Financieel verslag 2021&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li> -->
               <!-- <li><a href="docs/Verslag Partnerbijeenkomst.pdf" download="Verslag Bijeenkomst.pdf">Verslag Partnerbijeenkomst 16 juni jl.&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li> -->
-              <li><a href="docs/2023 JHM Flyer werkzoekend.pdf" download="F2023 JHM flyer werkzoekend.pdf">Flyer werkzoekende &nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
+              <!-- <li><a href="docs/2023 JHM Flyer werkzoekend.pdf" download="F2023 JHM flyer werkzoekend.pdf">Flyer werkzoekende &nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li> -->
               <li><a href="docs/2023 JHM Flyer vrijwilliger.pdf" download="F2023 JHM flyer vrijwilliger.pdf">Flyer vrijwilliger &nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
               <!-- <li><a href="docs/2024 JHM flyer voorjaarsprogramma 1.0.pdf" download="F2024 JHM flyer voorjaarsprogramma 1.0.pdf">2024 JHM flyer voorjaarsprogramma.pdf&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li> -->
-              <li><a href="docs/Jaarverslag 2023.pdf" download="Jaarverslag 2023.pdf">Jaarverslag 2023&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
-              <li><a href="docs/Financieel Verslag ANBI Reliance 2023.pdf" download="Financieel Verslag ANBI Reliance 2023 def.pdf">Financieel verslag 2023&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
+              <li><a href="docs/Jaarverslag 2024.pdf" download="Jaarverslag 2024.pdf">Jaarverslag 2024&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
+              <li><a href="docs/Financieel-Verslag-ANBI-Reliance-2024.pdf" download="Financieel Verslag ANBI Reliance 2024 def.pdf">Financieel verslag 2024&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
               <li><a href="docs/2025 JHM flyer voorjaarsprogramma.pdf" download="2025 JHM flyer voorjaarsprogramma.pdf">2025 JHM flyer voorjaarsprogramma.pdf&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
 
 

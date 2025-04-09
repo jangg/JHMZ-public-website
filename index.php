@@ -22,13 +22,8 @@ require_once ('config.php');
   if (!isset($_SESSION['DOELGROEP'])) 
     {
       $date = new DateTime();
-      // if ($date->format('N') == '5')
-      //   $_SESSION['DOELGROEP'] = 'WKZ';
-      //   else
-      //   $_SESSION['DOELGROEP'] = 'VRW';
-      $_SESSION['DOELGROEP'] = 'WKZ';
+      $_SESSION['DOELGROEP'] = 'VRW';
     }
-  // $_SESSION['DOELGROEP'] = 'WKZ';
 
   switch ($_SESSION['DOELGROEP']) {
     case 'WKZ':
@@ -94,8 +89,7 @@ require_once ('config.php');
   
   <div id="ticker">
     <ul class="news-list">
-      <li><a href="nieuws.php">Workshop - presenteren met lef! Een nieuwe workshop op vrijdag 31 januari. Kijk in het nieuws. Klik hier.</a></li>
-      <li><a href="agenda.php">Benieuwd naar andere workshops? Kijk in de agenda. Klik hier.</a></li>
+      <li><a href="aanmelden.php">JobHulpMaatje zoekt nieuwe maatjes. Wil je helpen? Maak een afspraak en kom eens praten! Klik hier.</a></li>
       
       <!-- <li><a href="stichting.php#downloads">Download het jaarverslag en het financiële verslag. Kijk hier voor meer info.</a></li> -->
      </ul>

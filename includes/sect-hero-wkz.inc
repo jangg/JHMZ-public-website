@@ -1,4 +1,4 @@
-<section id="hero" class="d-flex align-items-center" style="background: url('img/JHMZ0004.jpg'); background-size: cover; background-position: center;">
+<section id="hero" class="d-flex align-items-center" style="background: url('newsimages/bijflyer.jpg'); background-size: cover; background-position: center;">
 <!-- <section id="hero" class="d-flex align-items-center" style="background: url('img/bg_foto24-8-16.jpg'); background-size: cover; background-position: center;"> -->
  <!-- <div id="overlay"></div> -->
  <div class="container" data-aos="zoom-out" data-aos-delay="100" style="z-index: 3;">
