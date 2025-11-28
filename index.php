@@ -86,8 +86,8 @@ require_once ('class/c_tools.php');
     }
     
     $ticker = array ();
-    $ticker [0][0] = 'Wat zeg je met lichaamstaal? Saskia Koerselman legt het uit in een workshop op 14 november. Kom ook!';
-    $ticker [0][1] = 'nieuws.php';
+    // $ticker [0][0] = 'Wat zeg je met lichaamstaal? Saskia Koerselman legt het uit in een workshop op 14 november. Kom ook!';
+    // $ticker [0][1] = 'nieuws.php';
     $tickerhtml = '';
     if (count($ticker) > 0)
     {

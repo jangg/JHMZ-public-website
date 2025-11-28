@@ -133,7 +133,7 @@ function workshopHTML ($agendaitem)
     {
       $agenda_html .= '
         <div class="col-md-3">
-          <div class="text-center"><img src="newsimages/' . $agendaitem->freefld4 . '" class="m-0 img-fluid" /></div>
+          <div class="text-center"><img src="/img/' . $agendaitem->freefld4 . '" class="m-0 img-fluid" /></div>
         </div>
         <div class="col-md-9">
       ';

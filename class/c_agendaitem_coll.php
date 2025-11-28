@@ -71,9 +71,9 @@ class Agendaitem_coll {
     
     private function buildQuery ($selectArr, $orderArr, $limit) {
 	    
-	    $this->query = 'SELECT agendaitem.* FROM agendaitem';
+	    $this->query = 'SELECT agendaitem.* FROM agendaitem WHERE agendaitem.delind = "n"';
 	    if (!empty($selectArr)) {
-			$this->query .= ' WHERE ';
+			$this->query .= ' AND (';
 			$i = 0;
 		    foreach ($selectArr as $selection) {
 				 if ($i > 0) $this->query .= ' OR ';
@@ -81,6 +81,7 @@ class Agendaitem_coll {
 				$this->query .= $selection[0] . ' = "' . $selection[1] . '" ';
 				$i++;
 		    }
+			$this->query .= ')';
 	    }
 	    if (!empty($orderArr)) {
 	    	$this->query .= ' ORDER BY ';
@@ -97,7 +98,7 @@ class Agendaitem_coll {
 		    $this->query .= $limit;
 	    }
 	    $this->query .= ';';
-		 // error_log( $this->query);
+		// error_log( $this->query);
     }
     
 	public function __get($attr)
