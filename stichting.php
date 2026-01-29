@@ -1,3 +1,6 @@
+<?php
+require_once 'config.php';
+?>
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -111,7 +114,8 @@
               <!-- <li><a href="docs/2024 JHM flyer voorjaarsprogramma 1.0.pdf" download="F2024 JHM flyer voorjaarsprogramma 1.0.pdf">2024 JHM flyer voorjaarsprogramma.pdf&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li> -->
               <li><a href="docs/Jaarverslag 2024.pdf" download="Jaarverslag 2024.pdf">Jaarverslag 2024&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
               <li><a href="docs/Financieel-Verslag-ANBI-Reliance-2024.pdf" download="Financieel Verslag ANBI Reliance 2024 def.pdf">Financieel verslag 2024&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
-              <li><a href="docs/2025 JHM flyer najaarsprogramma.pdf" download="2025 JHM flyer najaarsprogramma.pdf">2025 JHM flyer najaarsprogramma.pdf&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
+              <li><a href="docs/2026 JHM flyer A5 voorjaarsprogramma 1.0.pdf" download="2026 JHM flyer A 5 voorjaarsprogramma.pdf">2026 JHM flyer A5 voorjaarsprogramma.pdf&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
+              <li><a href="docs/2026 JHM JobGroup English.pdf" download="2026 JHM JobGroup English.pdf">2026 JHM JobGroup English.pdf&nbsp&nbsp&nbsp<i class="fas fa-download"></i></a></li>
 
 
 

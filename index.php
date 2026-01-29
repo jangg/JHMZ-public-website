@@ -36,7 +36,7 @@ require_once ('class/c_tools.php');
       echo '
       <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/>
       <meta property="og:type"               content="article" />
-      <meta property="og:title"              content="JobHulpMaatje Zoetermeer" />
+      <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="Voor iedereen die graag hulp wil bij het zoeken naar werk." />
       <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/img/JHMZ0003.jpg" />
       <!-- <meta property="og:description"        content="Een fijn kerstfeest en een voorspoedig 2025!." /> -->
@@ -47,7 +47,7 @@ require_once ('class/c_tools.php');
       echo '
       <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/>
       <meta property="og:type"               content="article" />
-      <meta property="og:title"              content="JobHulpMaatje Zoetermeer" />
+      <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="Wij helpen mensen weer aan het werk. Steun ons." />
       <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
       <meta property="fb:app_id"             content="986027332142084"/>';    
@@ -56,7 +56,7 @@ require_once ('class/c_tools.php');
       echo '
       <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/vrijwilliger/>
       <meta property="og:type"               content="article" />
-      <meta property="og:title"              content="JobHulpMaatje Zoetermeer" />
+      <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="Help je mee met helpen? Word maatje bij JobHulpMaatje Zoetermeer." />
       <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/assets/img/imgwp/home_bericht-aandeslagmetmaatje_fb.jpg" />
       <meta property="fb:app_id"             content="986027332142084"/>';    
@@ -65,7 +65,7 @@ require_once ('class/c_tools.php');
       echo '
       <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/>
       <meta property="og:type"               content="article" />
-      <meta property="og:title"              content="JobHulpMaatje Zoetermeer" />
+      <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="Maatschappelijk betrokken werkgevers zijn hier op hun plaats. Help mee." />
       <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
       <meta property="fb:app_id"             content="986027332142084"/>';    
@@ -75,7 +75,7 @@ require_once ('class/c_tools.php');
       echo '
       <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/>
       <meta property="og:type"               content="article" />
-      <meta property="og:title"              content="JobHulpMaatje Zoetermeer" />
+      <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="" />
       <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
       <meta property="fb:app_id"             content="986027332142084"/>';    

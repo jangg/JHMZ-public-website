@@ -1,9 +1,9 @@
 <meta charset="utf-8">
 <meta  name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>JobHulpMaatje Zoetermeer - Hulp voor werkzoekers</title>
-<meta name="description" content="JobHulpMaatje Zoetermeer biedt werkzoekenden de helpende hand met trainingen, persoonlijke begeleiding en netwerkbijeenkomsten. Onze hulp is gratis.">
-<meta name="keywords" content="JobHulpMaatje, Zoetermeer, workshop, begeleiding, werkzoeker, werkzoekende, hulp, solliciteren, trainen, jobgroup, maatje">
+<title><?php echo LOC_NAME; ?> - Hulp voor werkzoekers</title>
+<meta name="description" content="<?php echo LOC_NAME; ?> biedt werkzoekenden de helpende hand met trainingen, persoonlijke begeleiding en netwerkbijeenkomsten. Onze hulp is gratis.">
+<meta name="keywords" content="<?php echo LOC_NAME; ?>, workshop, begeleiding, werkzoeker, werkzoekende, hulp, solliciteren, trainen, jobgroup, maatje">
 <meta name="robots" content="all">
 
 <!-- Favicons -->

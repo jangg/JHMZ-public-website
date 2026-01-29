@@ -3,8 +3,8 @@
 	<div class="container d-flex justify-content-center justify-content-md-between">
 	  <div class="contact-info d-flex align-items-center">
 
-		<i class="bi bi-envelope d-flex align-items-center"><a href="mailto:info@jobhulpmaatjezoetermeer.nl">info@jobhulpmaatjezoetermeer.nl</a></i>
-		<i class="bi bi-phone d-flex align-items-center ms-4"><span>+ 31 6 4157 2157</span></i>
+		<i class="bi bi-envelope d-flex align-items-center"><a href="mailto:<?php echo LOC_INFO_EMAIL; ?>"><?php echo LOC_INFO_EMAIL; ?></a></i>
+		<i class="bi bi-phone d-flex align-items-center ms-4"><?php echo LOC_TELEFOON1; ?></span></i>
 	  </div>
 	  <div class="social-links d-none d-md-flex align-items-center">
 		<a href="https://www.twitter.com/JobHMaatje079/" class="twitter"><i class="bi bi-twitter-x"></i></a>
@@ -42,7 +42,7 @@
 			</li>
 			<li><a id="a_nieuws" class="nav-link scrollto" href="/nieuws.php">Nieuws</a></li>
 			<li><a class="nav-link scrollto" href="/index.php#contact">Contact</a></li>
-			<li class="dropdown"><a id="a_over" class="navlink scrollto" href="#"><span>Over JobHulpMaatje</span> <i class="bi bi-caret-down-square"></i></a>
+			<li class="dropdown"><a id="a_over" class="navlink scrollto" href="#"><span>Over <?php echo LOC_NAME; ?></span> <i class="bi bi-caret-down-square"></i></a>
 			<ul>
 				<li><a href="/missie.php">Missie</a></li>
 				<li><a href="/visie.php">Visie</a></li>
