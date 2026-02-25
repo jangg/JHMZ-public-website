@@ -2,7 +2,7 @@
 <html lang="nl">
 
 <head>
-  <?php include_once ('includes/head.inc'); ?>
+  <?php include_once ('includes/head.php'); ?>
   <!-- cookiealert styles -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Wruczek/Bootstrap-Cookie-Alert@gh-pages/cookiealert.css">
   <script>
@@ -14,7 +14,7 @@
 </head>
 
 <body>
-  <?php include_once ('includes/header.inc'); ?>
+  <?php include_once ('includes/header.php'); ?>
 
 
   <main id="main">
@@ -155,7 +155,7 @@
 
 
   </main><!-- End #main -->
-  <?php include_once ('includes/footer.inc'); ?>
+  <?php include_once ('includes/footer.php'); ?>
 
 </body>
 

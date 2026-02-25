@@ -396,7 +396,7 @@ foreach ($agenda as $agendaitem) {
 <html lang="nl-NL">
 
 <head>
-  <?php include_once "includes/head.inc"; ?>
+  <?php include_once "includes/head.php"; ?>
   <link href="/assets/css/style_agenda.css" rel="stylesheet">
   <!-- cookiealert styles -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Wruczek/Bootstrap-Cookie-Alert@gh-pages/cookiealert.css">
@@ -410,7 +410,7 @@ foreach ($agenda as $agendaitem) {
 </head>
 
 <body>
-  <?php include_once "includes/header.inc"; ?> 
+  <?php include_once "includes/header.php"; ?> 
   
   <!-- ======= Hero Section ======= -->
     <section id="hero" class="d-flex align-items-center" style="height: 30vh;">
@@ -479,7 +479,7 @@ foreach ($agenda as $agendaitem) {
     </section> -->
 
   </main><!-- End #main -->
-  <?php include_once "includes/footer.inc"; ?>
+  <?php include_once "includes/footer.php"; ?>
 
 </body>
 

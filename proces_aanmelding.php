@@ -78,7 +78,7 @@ if (isset($_POST['sendBut']) && $_POST['sendBut'] == 'sendForm')
 	
 	/* Dan een email naar de coordinator */
 	
-	$message = 'Er is een nieuwe aanmelding binnengekomen via de website jobhulpmaatjezoetermeer.nl<br/><br/><br/>' . $message;
+	$message = 'Er is een nieuwe aanmelding binnengekomen via de website JobHulpMaatje Zoetermeer<br/><br/><br/>' . $message;
 	
 	if (!Tools::MailRoom('Coordinator', 'aanmelding@jobhulpmaatjezoetermeer.nl', 'Aanmelding JobHulpMaatje Zoetermeer', $message))
 		error_log('Mail naar JHMZ mislukt!');

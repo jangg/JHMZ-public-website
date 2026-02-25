@@ -7,7 +7,7 @@
 		<i class="bi bi-phone d-flex align-items-center ms-4"><?php echo LOC_TELEFOON1; ?></span></i>
 	  </div>
 	  <div class="social-links d-none d-md-flex align-items-center">
-		<a href="https://www.twitter.com/JobHMaatje079/" class="twitter"><i class="bi bi-twitter-x"></i></a>
+		<!-- <a href="https://www.twitter.com/JobHMaatje079/" class="twitter"><i class="bi bi-twitter-x"></i></a> -->
 		<a href="https://www.facebook.com/jobhulpmaatjezoetermeer/" class="facebook"><i class="bi bi-facebook"></i></a>
 		<!-- <a href="#" class="instagram"><i class="bi bi-instagram"></i></a> -->
 		<a href="https://www.linkedin.com/company/72112958/" class="linkedin"><i class="bi bi-linkedin"></i></i></a>

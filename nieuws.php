@@ -85,7 +85,7 @@ $image=urlencode('image url path to display image');
 <html lang="nl">
 
 <head>
-  <?php include_once ('includes/head.inc'); ?>
+  <?php include_once ('includes/head.php'); ?>
   <link href="/assets/css/style_nieuws.css" rel="stylesheet">
   
   <!-- cookiealert styles -->
@@ -99,7 +99,7 @@ $image=urlencode('image url path to display image');
   </script>
 </head>
 <body>
-  <?php include_once ('includes/header.inc'); ?>
+  <?php include_once ('includes/header.php'); ?>
   <!-- ======= Hero Section ======= -->
   <section id="hero" class="d-flex align-items-center" style="height: 30vh;">
     <div id="overlay"></div>
@@ -142,7 +142,7 @@ $image=urlencode('image url path to display image');
     </section><!-- End Featured news Section -->
 
   </main><!-- End #main -->
-  <?php include_once ('includes/footer.inc'); ?>
+  <?php include_once ('includes/footer.php'); ?>
   <div id="fb-root"></div>
   <script async defer crossorigin="anonymous" src="https://connect.facebook.net/nl_NL/sdk.js#xfbml=1&version=v19.0&appId=986027332142084" nonce="YzMk9q1E"></script>
 </body>

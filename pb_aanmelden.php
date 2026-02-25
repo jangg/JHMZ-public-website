@@ -10,7 +10,7 @@ if (isset($_SESSION['result']))
 <html lang="nl">
 
 <head>
-    <?php include_once ('includes/head.inc'); ?>
+    <?php include_once ('includes/head.php'); ?>
     <link href="/assets/css/style_home.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js" integrity="sha256-T0Vest3yCU7pafRw9r+settMBX6JkKN06dqBnpQ8d30=" crossorigin="anonymous"></script>
@@ -146,7 +146,7 @@ if (isset($_SESSION['result']))
 </head>
 
 <body>
-    <?php include_once ('includes/header.inc'); ?>
+    <?php include_once ('includes/header.php'); ?>
     <main id="main" data-aos="fade-up">
         <!-- ======= Breadcrumbs ======= -->
         <section class="breadcrumbs">
@@ -279,7 +279,7 @@ if (isset($_SESSION['result']))
         </section>
 
     </main><!-- End #main -->
-    <?php include_once ('includes/footer.inc'); ?>
+    <?php include_once ('includes/footer.php'); ?>
 
 </body>
 

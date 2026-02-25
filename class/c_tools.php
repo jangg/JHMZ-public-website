@@ -1,4 +1,10 @@
 <?php
+require_once __DIR__ . '/../PHPMailer/src/PHPMailer.php';
+require_once __DIR__ . '/../PHPMailer/src/SMTP.php';
+require_once __DIR__ . '/../PHPMailer/src/Exception.php';	
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
 include_once ('c_keyrecord.php');
 
 class Tools
@@ -323,27 +329,74 @@ class Tools
 			: (date("Y") - $birthDate[0]));
 		  return $age;
 	}
-	
-	public static function MailRoom ($nameTo, $emailTo, $onderwerp, $tekst)
-	{   
-		$subject = $onderwerp;
-		$mail_body = $tekst;
-		
-		$header = "From: " . 'no-reply@jobhulpmaatjezoetermeer.nl' . " (" . 'no-reply@jobhulpmaatjezoetermeer.nl' . ")\r\n";
-		$header .= 'MIME-Version: 1.0' . "\r\n";
-		$header .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
-		
-		return mail($emailTo, $subject, $mail_body, $header);
+
+	public static function MailRoom($nameTo, $emailTo, $onderwerp, $tekst)
+	{
+		// Maak een nieuw PHPMailer-object
+		$mail = new PHPMailer(true);
+
+		try {
+			// Serverinstellingen
+			$mail->isSMTP();                            // Gebruik SMTP
+			$mail->Host       = MAIL_SMTP_SERVER;  		// SMTP-server
+			$mail->SMTPAuth   = true;                   // Activeren SMTP authenticatie
+			$mail->Username   = MAIL_USERID;			// Inlognaam SMTP
+			$mail->Password   = MAIL_PASSWORD;      	// Wachtwoord SMTP gebruiker
+			// $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // Beveiligde verbinding
+			// $mail->Port       = 587;                 // Of 465 bij SSL
+			$mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; // Beveiligde verbinding
+			$mail->Port       = 465;                    // Of 465 bij SSL
+
+			// Afzender & ontvanger
+			$mail->setFrom(LOC_NOREPLY_EMAIL, LOC_NAME);
+			$mail->addAddress($emailTo, $nameTo);
+
+			// E-mailinhoud
+			$mail->isHTML(true);
+			$mail->CharSet = 'UTF-8';                   // Gebruik UTF-8
+			$mail->Subject = $onderwerp;
+			$mail->Body    = $tekst;
+			$mail->AltBody = strip_tags($tekst);        // Tekstversie (fallback)
+			// Versturen
+			$result = $mail->send();
+			// ===  Logging toevoegen  ===
+			self::logMailAction($emailTo, $onderwerp, $result, $mail->ErrorInfo ?? '');
+			return $result;
+		} catch (Exception $e) {
+			// Eventuele fouten loggen
+			error_log("Mail kon niet worden verzonden. Fout: {$mail->ErrorInfo}");
+			return false;
+		}
 	}
-	
+
+	/**
+	 * Interne helperfunctie voor e-maillogging
+	 */
+	private static function logMailAction($emailTo, $subject, $success, $errorMessage = '')
+	{
+		$tijdstip = (new DateTime())->format('Y-m-d H:i:s');
+		$status   = $success ? 'OK' : 'FAILED';
+		$logregel = sprintf(
+			"%s | %s | %s | %s | %s\r\n",
+			$tijdstip,
+			$status,
+			$emailTo,
+			$subject,
+			$errorMessage
+		);
+		// Logmap (pas eventueel pad aan)
+		$logMap = MAIL_LOGDIR;
+		if (!is_dir($logMap)) {
+			mkdir($logMap, 0775, true);
+		}
+		$logBestand = $logMap . MAIL_LOGFILE;
+		file_put_contents($logBestand, $logregel, FILE_APPEND);
+	}
+
 	public static function getKey($key)
 	{
-		$keyrecord = new Keyrecord ('sleutel', $key);
+		$keyrecord = new Keyrecord('sleutel', $key);
 		return $keyrecord->waarde;
 	}
-	
-
-	
-		
 }
 ?>

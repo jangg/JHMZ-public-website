@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html lang="nl-NL">
 	<head>
-		<?php include_once ('includes/head.inc'); ?>
+		<?php include_once ('includes/head.php'); ?>
   		<link href="/assets/css/style_page.css" rel="stylesheet">
   		
   		<!-- cookiealert styles -->
@@ -18,7 +18,7 @@
 	</head>
  
 <body style="background-color: #dddddd; font-size: 16px;">	
-	<?php include_once ('includes/header.inc'); ?>
+	<?php include_once ('includes/header.php'); ?>
 	
 	<main role="main">
 		<!-- ======= Hero Section ======= -->
@@ -63,7 +63,7 @@
 			<!-- <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more &raquo;</a></p> -->
 		</div>								
 	</main>
-	<?php include('includes/footer.inc'); ?>
+	<?php include('includes/footer.php'); ?>
 	<script type="text/javascript">
 function loadApp() {
 

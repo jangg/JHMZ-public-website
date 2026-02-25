@@ -7,14 +7,11 @@ if (isset($_POST['email']))
 	// Set your email address where you want to receive emails. 
 	// $to = 'jang@jobhulpmaatjezoetermeer.nl';
 	$subject = 'Aanvraag JHMZ nieuwsbrief';
-	$headers = "From: " . $_REQUEST['email'] . "\r\n";
-	$headers .= "Reply-To: ". 'no-reply@jobhulpmaatjezoetermeer.nl' . "\r\n";
-	$headers .= "MIME-Version: 1.0\r\n";
-	$headers .= "Content-Type: text/html; charset=ISO-8859-1\r\n";
 
-	// $send_email = mail($to, $subject, $message, $headers);
-	$to = 'secretaris@jobhulpmaatjezoetermeer.nl';
-	// $send_email = mail($to, $subject, $message, $headers);
+	Tools::MailRoom ('Nieuwsbrief aanvraag', $_POST['email'], $subject, $message);
+	
+	Tools::MailRoom ('Nieuwsbrief aanvraag', 'secretaris@jobhulpmaatjezoetermeer.nl', $subject, $message);
+
 }
 header('location: index.php?res=suc#footer');
 exit();

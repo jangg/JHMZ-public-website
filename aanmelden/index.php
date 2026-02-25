@@ -3,7 +3,7 @@ require_once ('../config.php');
 /************************
 
 *************************/
-$_SESSION['DOELGROEP'] = 'WZK';
-header('location:aanmelden.php');
+$_SESSION['DOELGROEP'] = 'WKZ';
+header('location:../aanmeldeniwin.php');
 exit();
 ?>

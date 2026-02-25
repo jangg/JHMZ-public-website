@@ -24,7 +24,7 @@ $datum_item = strftime('%A %e %B %Y', $datum->getTimestamp());
 <html lang="nl">
 
 <head>
-  <?php include_once ('includes/head.inc'); ?>
+  <?php include_once ('includes/head.php'); ?>
   <link href="/assets/css/style_nieuws.css" rel="stylesheet">
   
   <!-- cookiealert styles -->
@@ -38,7 +38,7 @@ $datum_item = strftime('%A %e %B %Y', $datum->getTimestamp());
   </script>
 </head>
 <body>
-  <?php include_once ('includes/header.inc'); ?>
+  <?php include_once ('includes/header.php'); ?>
   <!-- ======= Hero Section ======= -->
   <section id="hero" class="d-flex align-items-center" style="height: 30vh;">
     <div id="overlay"></div>
@@ -125,6 +125,6 @@ $datum_item = strftime('%A %e %B %Y', $datum->getTimestamp());
     </section><!-- End Featured news Section -->
 
   </main><!-- End #main -->
-  <?php include_once ('includes/footer.inc'); ?>
+  <?php include_once ('includes/footer.php'); ?>
 </body>
 </html>

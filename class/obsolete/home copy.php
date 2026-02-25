@@ -32,7 +32,7 @@ shuffle($list);
 <!DOCTYPE HTML>
 <html>
 	<head>
-		<?php include('includes/head.inc'); ?>			
+		<?php include('includes/head.php'); ?>			
 		<style>
 			.bluefont {
 				color: #304280;
@@ -66,7 +66,7 @@ shuffle($list);
 	</head>
  
 <body style="background-color: #dddddd; font-size: 16px;">
-	<?php include('includes/navbar.inc'); ?>
+	<?php include('includes/navbar.php'); ?>
 	<main role="main">
 	<div class="container">
 		<div class="row">
@@ -277,6 +277,6 @@ shuffle($list);
 		</div> <!-- /container -->
 					
 	</main>
-	<?php include('includes/footer.inc'); ?>
+	<?php include('includes/footer.php'); ?>
 </body>
 </html>

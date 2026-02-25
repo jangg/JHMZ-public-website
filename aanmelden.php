@@ -10,7 +10,7 @@ if (isset($_SESSION['result']))
 <html lang="nl">
 
 <head>
-    <?php include_once ('includes/head.inc'); ?>
+    <?php include_once ('includes/head.php'); ?>
     <link href="/assets/css/style_home.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
     <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js" crossorigin="anonymous"></script>
@@ -37,9 +37,9 @@ if (isset($_SESSION['result']))
             $('#a_wzaanmeld').addClass('active');
             $("#geboortedatum").datepicker({
                 dateFormat: "yy-mm-dd",
-                minDate: "1950-01-01",
-                maxDate: "2001-12-31",
-                defaultDate: "1970-03-01",
+                minDate: "1957-01-01",
+                maxDate: "2007-12-31",
+                defaultDate: "1975-03-01",
                 yearRange: '1950:2002',
                 changeMonth: true,
                 changeYear: true,
@@ -136,7 +136,7 @@ if (isset($_SESSION['result']))
 </head>
 
 <body>
-    <?php include_once ('includes/header.inc'); ?>
+    <?php include_once ('includes/header.php'); ?>
     <main id="main" data-aos="fade-up">
         <!-- ======= Breadcrumbs ======= -->
         <section class="breadcrumbs">
@@ -312,7 +312,7 @@ if (isset($_SESSION['result']))
         </section>
 
     </main><!-- End #main -->
-    <?php include_once ('includes/footer.inc'); ?>
+    <?php include_once ('includes/footer.php'); ?>
 
 </body>
 

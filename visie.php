@@ -5,7 +5,7 @@ require_once 'config.php';
 <html lang="nl">
 
 <head>
-  <?php include_once ('includes/head.inc'); ?>
+  <?php include_once ('includes/head.php'); ?>
   <link href="/assets/css/style_page.css" rel="stylesheet">
   
   <!-- cookiealert styles -->
@@ -19,7 +19,7 @@ require_once 'config.php';
 </head>
 
 <body>
-  <?php include_once ('includes/header.inc'); ?>
+  <?php include_once ('includes/header.php'); ?>
 
 
   <main id="main">
@@ -111,7 +111,7 @@ require_once 'config.php';
 
 
   </main><!-- End #main -->
-  <?php include_once ('includes/footer.inc'); ?>
+  <?php include_once ('includes/footer.php'); ?>
 
 </body>
 

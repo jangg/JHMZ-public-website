@@ -6,7 +6,7 @@ require_once ('class/c_tools.php');
 <html lang="nl">
 
 <head>
-  <?php include_once ('includes/head.inc'); ?>
+  <?php include_once ('includes/head.php'); ?>
   <link href="/assets/css/style_home.css" rel="stylesheet">
   
   <!-- cookiealert styles -->
@@ -86,8 +86,8 @@ require_once ('class/c_tools.php');
     }
     
     $ticker = array ();
-    // $ticker [0][0] = 'Wat zeg je met lichaamstaal? Saskia Koerselman legt het uit in een workshop op 14 november. Kom ook!';
-    // $ticker [0][1] = 'nieuws.php';
+    $ticker [0][0] = 'Don\'t speak Dutch and looking for a job in The Netherlands? We\'re starting a JobGroup on Februari 13. Apply here.';
+    $ticker [0][1] = 'aanmeldeniwin.php';
     $tickerhtml = '';
     if (count($ticker) > 0)
     {
@@ -105,7 +105,7 @@ require_once ('class/c_tools.php');
 
 <body>
   <div class="scroll-down"></div>
-    <?php include_once ('includes/header.inc'); ?>
+    <?php include_once ('includes/header.php'); ?>
     <?php echo $tickerhtml; ?>
    <div>
   <!-- ======= Hero Section ======= -->
@@ -114,52 +114,52 @@ require_once ('class/c_tools.php');
   if (!isset($_SESSION['DOELGROEP'])) $_SESSION['DOELGROEP'] = 'VRW';
   switch ($_SESSION['DOELGROEP']) {
     case 'WKZ':
-      include ('includes/sect-hero-wkz.inc');
-      include ('includes/sect-inleiding-wkz.inc');
-      include ('includes/sect-agendabutton.inc');
-      include ('includes/sect-pijlers.inc');
-      include ('includes/sect-jobgroups.inc');
-      include ('includes/sect-vrijws.inc');
-      include ('includes/sect-wrkshps.inc');
-      include ('includes/sect-agendabutton.inc');
-      include ('includes/sect-faq-wkz.inc');
-      include ('includes/sect-newsletter.inc');
-      include ('includes/sect-contact.inc');
+      include ('includes/sect-hero-wkz.php');
+      include ('includes/sect-inleiding-wkz.php');
+      include ('includes/sect-agendabutton.php');
+      include ('includes/sect-pijlers.php');
+      include ('includes/sect-jobgroups.php');
+      include ('includes/sect-vrijws.php');
+      include ('includes/sect-wrkshps.php');
+      include ('includes/sect-agendabutton.php');
+      include ('includes/sect-faq-wkz.php');
+      include ('includes/sect-newsletter.php');
+      include ('includes/sect-contact.php');
       break;
     case 'SPO':
-      include ('includes/sect-hero-sponsors.inc');
-      include ('includes/sect-newsletter.inc');
-      include ('includes/sect-sponsors.inc');
-      include ('includes/sect-contact.inc');
+      include ('includes/sect-hero-sponsors.php');
+      include ('includes/sect-newsletter.php');
+      include ('includes/sect-sponsors.php');
+      include ('includes/sect-contact.php');
       break;
     case 'VRW':
-      include ('includes/sect-hero-vrijws.inc');
-      include ('includes/sect-newsletter.inc');     
-      include ('includes/sect-inleiding2-vrijws.inc');
-      include ('includes/sect-vrijws.inc');
-      include ('includes/sect-inleiding-vrijws.inc');
-      include ('includes/sect-aanmeldbutton.inc');    
-      include ('includes/sect-faq-vrijws.inc');
-      include ('includes/sect-contact.inc');
+      include ('includes/sect-hero-vrijws.php');
+      include ('includes/sect-newsletter.php');     
+      include ('includes/sect-inleiding2-vrijws.php');
+      include ('includes/sect-vrijws.php');
+      include ('includes/sect-inleiding-vrijws.php');
+      include ('includes/sect-aanmeldbutton.php');    
+      include ('includes/sect-faq-vrijws.php');
+      include ('includes/sect-contact.php');
       break;
     case 'WKG':
-      include ('includes/sect-hero-wkg.inc');
-      include ('includes/sect-newsletter.inc');
-      include ('includes/sect-contact.inc');
+      include ('includes/sect-hero-wkg.php');
+      include ('includes/sect-newsletter.php');
+      include ('includes/sect-contact.php');
       break;
     case 'MTG':
-      include ('includes/sect-hero-mtg.inc');
-      include ('includes/sect-newsletter.inc');
-      include ('includes/sect-contact.inc');
+      include ('includes/sect-hero-mtg.php');
+      include ('includes/sect-newsletter.php');
+      include ('includes/sect-contact.php');
       break;
     default:
-      include ('includes/sect-hero-wkz.inc');
-      include ('includes/sect-newsletter.inc');
-      include ('includes/sect-contact.inc');
+      include ('includes/sect-hero-wkz.php');
+      include ('includes/sect-newsletter.php');
+      include ('includes/sect-contact.php');
   }
   ?>
   </div>
-  <?php include_once ('includes/footer.inc'); ?>
+  <?php include_once ('includes/footer.php'); ?>
   <!-- <div class="arrow bounce">
     <a class="fa fa-circle-arrow-down fa-3x" href="#"></a><i class="fa-solid fa-circle-arrow-down"></i>
   </div> -->

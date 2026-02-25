@@ -1,7 +1,5 @@
 <?php
 
-  // Tijdelijk is het emailen met dit formulier uitgezet omdat er teveel junkmail mee verstuurd werd. (18-6-2022)
-
  function MailRoom ($nameTo, $emailTo, $onderwerp, $tekst)
   {   
      $subject = $onderwerp;
@@ -35,7 +33,7 @@
   $message .= "<br/><br/>" . 'Met vriendelijke groeten,';
   $message .= "<br/>" . 'JobHulpMaatje Zoetermeer';
   
-  if (!MailRoom ($nameFrom, $emailFrom, $subject, $message))
+  if (!Tools::MailRoom ($nameFrom, $emailFrom, $subject, $message))
   {
     header('location: index.php?resc=1#contact');
     exit(); 
@@ -45,7 +43,7 @@
 
   $message = $nameFrom . ' (' . $emailFrom . ') heeft het volgende bericht verzonden:' . "<br/><br/>";
   $message .= $_POST['message'];
-  MailRoom ($receiving_email_address, $receiving_email_address , $subject, $message);
+  Tools::MailRoom ($receiving_email_address, $receiving_email_address , $subject, $message);
   header('location: index.php?resc=0#contact');
   exit(); 
   
