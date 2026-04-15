@@ -1,40 +1,50 @@
+<html lang="nl">
 <meta charset="utf-8">
-<meta  name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>JobHulpMaatje Zoetermeer - Hulp voor werkzoekers</title>
-<meta name="description" content="JobHulpMaatje Zoetermeer biedt werkzoekenden de helpende hand met trainingen, persoonlijke begeleiding en netwerkbijeenkomsten. Onze hulp is gratis.">
-<meta name="keywords" content="JobHulpMaatje Zoetermeer, workshop, begeleiding, werkzoeker, werkzoekende, hulp, solliciteren, trainen, jobgroup, maatje">
-<meta name="robots" content="all">
+<title><?= LOC_NAME; ?> - Hulp voor werkzoekers</title>
+<meta name="description" content="<?= LOC_NAME; ?> biedt werkzoekenden de helpende hand met trainingen, persoonlijke begeleiding en netwerkbijeenkomsten. Onze hulp is gratis.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.<?= LOC_DOMAIN; ?><?php echo strtok($_SERVER['REQUEST_URI'], '?'); ?>">
+<link rel="preload" href="/assets/css/style_general.css" as="style">
 
-<!-- Favicons -->
-<!-- <link href="https://<?php echo $_SERVER['HTTP_HOST']; ?>/assets/img/favicon.png" rel="icon">
-<link href="https://demo.jhmz.nl/assets/img/apple-touch-icon.png" rel="apple-touch-icon"> -->
-<link href="/assets/img/favicon.png" rel="icon">
-<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/assets/img/favicon.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+<link rel="shortcut icon" href="/assets/img/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="/assets/img/site.webmanifest" />
 
-<!-- Google Fonts -->
-<!-- <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Roboto:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet"> -->
-<link href='https://fonts.googleapis.com/css?family=Exo+2' rel='stylesheet'>
-<link href='https://fonts.googleapis.com/css?family=Roboto+Slab' rel='stylesheet'>
+<!-- Google Fonts (modern) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Vendor CSS Files -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
-<!-- <link href="https://demo.jhmz.nl/assets/vendor/aos/aos.css" rel="stylesheet"> -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous">
+
 <link href="/assets/vendor/aos/aos.css" rel="stylesheet">
-<!-- <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"> -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-<link href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
+
 <script src="https://kit.fontawesome.com/93e268ec2a.js" crossorigin="anonymous"></script>
-<!-- <link href="https://demo.jhmz.nl/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-<link href="https://demo.jhmz.nl/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet"> -->
+
 <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-<script   src="https://code.jquery.com/jquery-3.6.0.slim.min.js"   integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI="   crossorigin="anonymous"></script>
 
-<!-- <link href="https://demo.jhmz.nl/assets/css/style_general.css" rel="stylesheet"> -->
+<!-- jQuery (alleen nodig als je eigen code het gebruikt; Bootstrap 5 heeft het niet nodig) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+<link rel="stylesheet"
+      href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<!-- Site CSS -->
 <link href="/assets/css/style_general.css" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
 
 <!-- Facebook pixel integration -->
 <!-- Facebook Pixel Code -->
@@ -54,13 +64,3 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=440561013688875&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Facebook Pixel Code -->
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WV9H1ES71H"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-WV9H1ES71H');
-</script>

@@ -17,5 +17,5 @@ function openDB ()
 		// error_log('Het openen van de database lukt wel!');	
 	}
 }
-
+openDB();
 ?>

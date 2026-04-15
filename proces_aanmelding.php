@@ -3,6 +3,19 @@ include_once('config.php');
 include('class/c_werkzoekende.php');
 include('class/c_processtap.php');
 
+if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+  die('Ongeldige aanmelding.');
+}
+$captcha_a = $_SESSION['captcha_a'] ?? 0;
+$captcha_b = $_SESSION['captcha_b'] ?? 0;
+$captcha_antwoord = (int) ($_POST['captcha'] ?? -1);
+
+if ($captcha_antwoord !== ($captcha_a + $captcha_b)) {
+  // Fout antwoord — stuur terug
+  header('Location: aanmelden.php?resc=3#melding');
+  exit();
+}
+
 // error_log('Waarom zien we niets gebeuren??');
 
 if (isset($_POST['optie1'])) $optie1 = $_POST['optie1']; else $optie1 = '';
@@ -73,15 +86,13 @@ if (isset($_POST['sendBut']) && $_POST['sendBut'] == 'sendForm')
 
 	// error_log($message);
 	$name = $arr['am_voornaam'] . ' ' . $arr['am_tussenvoegsels'] . ' ' . $arr['am_achternaam'];
-	if (!Tools::MailRoom($name, $arr['am_emailadres'], 'Aanmelding JobHulpMaatje Zoetermeer', $message))
-		error_log('Mail naar sender mislukt!');
+	Tools::MailRoom($name, $arr['am_emailadres'], 'Aanmelding ' . LOC_NAME, $message);
 	
 	/* Dan een email naar de coordinator */
 	
-	$message = 'Er is een nieuwe aanmelding binnengekomen via de website JobHulpMaatje Zoetermeer<br/><br/><br/>' . $message;
+	$message = 'Er is een nieuwe aanmelding binnengekomen via de website ' . LOC_DOMAIN . '<br/><br/><br/>' . $message;
 	
-	if (!Tools::MailRoom('Coordinator', 'aanmelding@jobhulpmaatjezoetermeer.nl', 'Aanmelding JobHulpMaatje Zoetermeer', $message))
-		error_log('Mail naar JHMZ mislukt!');
+	Tools::MailRoom('Coordinator', 'aanmelding@' . LOC_WEBSITE_PUB, 'Aanmelding '. LOC_NAME, $message);
 	// error_log($message);
 	/*    
 	JobHulpMaatje       = ja ==> $opties +1
@@ -128,8 +139,9 @@ if (isset($_POST['sendBut']) && $_POST['sendBut'] == 'sendForm')
 	$ps->toelichting = 'Nieuw';
 	$ps->saveToDB();
 	// echo $wkz;
-	header('location: aanmelden.php');
-	exit();	
+	// $_SESSION['flash'] = 'aanmelding_ok';
+	header("location: aanmelden.php?resc=0#melding");
+	exit();
 
 }
 

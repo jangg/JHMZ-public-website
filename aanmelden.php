@@ -1,10 +1,21 @@
 <?php
 include_once('config.php');
-if (isset($_SESSION['result']))
-{
-    $arr = json_decode ($_SESSION['result']);
-    unset($_SESSION['result']);
+// Genereer een nieuwe som als die er nog niet is, of na een fout antwoord
+if (!isset($_SESSION['captcha_a']) || (isset($_GET['resc']) && $_GET['resc'] == '3')) 
+{    
+    $_SESSION['captcha_a'] = rand(1, 9);
+    $_SESSION['captcha_b'] = rand(1, 9);
 }
+
+// Bepaal welke melding getoond moet worden
+$resc = isset($_GET['resc']) ? (int)$_GET['resc'] : -1;
+
+function contactMelding(int $code, int $verwacht, string $klasse, string $tekst): string 
+{
+    $toon = ($code === $verwacht) ? 'block' : 'none';
+    return "<div class=\"{$klasse}\" style=\"display:{$toon}\">{$tekst}</div>";
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="nl">
@@ -157,6 +168,14 @@ if (isset($_SESSION['result']))
             
 
             <form id="aanmeldform" action="proces_aanmelding.php" method="POST" novalidate>
+            <?php
+            // CSRF-token aanmaken en meesturen
+            if (empty($_SESSION['csrf_token'])) {
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            }
+            ?>
+            <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
+
             <div class="titelbalk">
                 <div id="overlay"></div>
                 <div class="container-fluid titelbalk py-5">
@@ -280,7 +299,7 @@ if (isset($_SESSION['result']))
                    </div>
                     <div class="col-xl"></div>
                 </div>
-                <div class="contact row">
+                <div class="contact row" id="melding">
                     <div class="col-xl"></div>
                     <div class="col-xl-6">
                         <legend class="border pt-1 pb-4 px-3 my-3">Privacyverklaring<span>(Verplicht)</span>
@@ -297,16 +316,45 @@ if (isset($_SESSION['result']))
                 <div class="contact row">
                     <div class="col-xl"></div>
                     <div class="col-xl-6">
+                            <?php
+                            echo contactMelding($resc, 2, 'error-message',  'Het emailadres is niet ingevuld. Probeer opnieuw.');
+                            echo contactMelding($resc, 1, 'error-message',  'Je aanmelding is NIET verzonden. Probeer het later nog eens.');
+                            echo contactMelding($resc, 0, 'sent-message',   'Je aamelding is verstuurd. Dankjewel!');
+                            echo contactMelding($resc, 3, 'error-message',  'Verkeerd antwoord bij de veiligheidsvraag. Probeer opnieuw.');
+                            ?>
+                    </div>
+                    <div class="col-xl"></div>
+                </div>
+                <div class="contact row">
+                    <div class="col-xl"></div>
+                    <div class="col-xl-6">
+                        <legend class="border pt-1 pb-2 px-3 my-2">
+                        <div class="form-group">
+                            <label for="captcha">
+                                Veiligheidsvraag: hoeveel is
+                                <?php echo $_SESSION['captcha_a']; ?> + <?php echo $_SESSION['captcha_b']; ?>?
+                            </label>
+                            <input type="number" class="form-control" name="captcha" id="captcha"
+                                placeholder="Jouw antwoord" required>
+                        </div>
+                        </legend>
+                    </div>
+                    <div class="col-xl"></div>
+                </div>
+                
+                <div class="contact row">
+                    <div class="col-xl"></div>
+                    <div class="col-xl-6">
                         <button id="sendBut" type="submit" name="sendBut" value="sendForm" class="btn btn-primary">Verstuur aanmelding</button>
                     </div>
                     <div class="col-xl"></div>
                 </div>
             </div>
-            <div class="my-3">
+            <!-- <div class="my-3"> -->
                 <!-- <div class="loading">laden...</div>
                 <div class="error-message"></div>
                 <div class="sent-message">Je bericht is verstuurd. Dankjewel!</div> -->
-            </div>
+            <!-- </div> -->
 
             </form>
         </section>

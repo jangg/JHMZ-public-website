@@ -1,6 +1,12 @@
 <?php
 require_once ('config.php');
-require_once ('class/c_tools.php');
+// require_once ('class/c_keyrecord.php')
+
+// if (isset($_SESSION['flash']) && $_SESSION['flash'] === 'aanmelding_ok') 
+// {
+//     echo '<div class="alert alert-success">Uw aanmelding is gelukt! Controleer uw inbox.</div>';
+//     unset($_SESSION['flash']);
+// }
 ?>
 <!DOCTYPE html>
 <html lang="nl">
@@ -23,81 +29,103 @@ require_once ('class/c_tools.php');
   
   if (!isset($_SESSION['DOELGROEP'])) 
   {
-      $date = new DateTime();
-
       /****
       ** haal de doelgroep op uit de keytabel 
-      *****/      
-      $_SESSION['DOELGROEP'] = Tools::getKey('doelgroep');
+      *****/
+      $doelgroep   = Keyrecord::fromSleutel($connection, 'doelgroep');   
+      $_SESSION['DOELGROEP'] = $doelgroep->getWaarde();
   }
-
+  
   switch ($_SESSION['DOELGROEP']) {
-    case 'WKZ':
-      echo '
-      <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/>
-      <meta property="og:type"               content="article" />
-      <meta property="og:title"              content="' . LOC_NAME . '" />
-      <meta property="og:description"        content="Voor iedereen die graag hulp wil bij het zoeken naar werk." />
-      <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/img/JHMZ0003.jpg" />
-      <!-- <meta property="og:description"        content="Een fijn kerstfeest en een voorspoedig 2025!." /> -->
-      <!-- <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/img/background-2909020_1280.jpg" /> -->
-      <meta property="fb:app_id"             content="986027332142084"/>';    
-      break;
     case 'SPO':
       echo '
-      <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/>
+      <meta property="og:url"                content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '"/>
       <meta property="og:type"               content="article" />
       <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="Wij helpen mensen weer aan het werk. Steun ons." />
-      <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
+      <meta property="og:image"              content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
       <meta property="fb:app_id"             content="986027332142084"/>';    
       break;
+
     case 'VRW':
       echo '
-      <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/vrijwilliger/>
+      <meta property="og:url"                content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '/vrijwilliger/"/>
       <meta property="og:type"               content="article" />
       <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="Help je mee met helpen? Word maatje bij JobHulpMaatje Zoetermeer." />
-      <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/assets/img/imgwp/home_bericht-aandeslagmetmaatje_fb.jpg" />
+      <meta property="og:image"              content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '/assets/img/imgwp/home_bericht-aandeslagmetmaatje_fb.jpg" />
       <meta property="fb:app_id"             content="986027332142084"/>';    
       break;
+
     case 'WKG':
       echo '
-      <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/>
+      <meta property="og:url"                content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '"/>
       <meta property="og:type"               content="article" />
       <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="Maatschappelijk betrokken werkgevers zijn hier op hun plaats. Help mee." />
-      <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
+      <meta property="og:image"              content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
       <meta property="fb:app_id"             content="986027332142084"/>';    
-
       break;
+
     case 'MTG':
       echo '
-      <meta property="og:url"                content="https://' . $_SERVER['SERVER_NAME'] . '"/>
+      <meta property="og:url"                content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '"/>
       <meta property="og:type"               content="article" />
       <meta property="og:title"              content="' . LOC_NAME . '" />
       <meta property="og:description"        content="" />
-      <meta property="og:image"              content="https://' . $_SERVER['SERVER_NAME'] . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
-      <meta property="fb:app_id"             content="986027332142084"/>';    
-      
+      <meta property="og:image"              content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '/assets/img/imgwp/bericht_jhm-training-forum_fb.jpg" />
+      <meta property="fb:app_id"             content="986027332142084"/>';          
     break;
 
     default:
-    }
+      echo '
+      <meta property="og:url"                content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '"/>
+      <meta property="og:type"               content="article" />
+      <meta property="og:title"              content="' . LOC_NAME . '" />
+      <meta property="og:description"        content="Voor iedereen die graag hulp wil bij het zoeken naar werk." />
+      <meta property="og:image"              content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '/img/JHMZ0003.jpg" />
+      <!-- <meta property="og:description"        content="Een fijn kerstfeest en een voorspoedig 2025!." /> -->
+      <!-- <meta property="og:image"              content="https://' . htmlspecialchars($_SERVER['SERVER_NAME']) . '/img/background-2909020_1280.jpg" /> -->
+      <meta property="fb:app_id"             content="986027332142084"/>';    
+  }
     
+  $tickerpublInd = Keyrecord::fromSleutel($connection, 'tickerpublInd');
+  $ticker = array();
+  if($tickerpublInd->getWaarde() == 'j')
+  {
+    $tickertext1 = Keyrecord::fromSleutel($connection, 'tickertext1'); 
+    $tickertext2 = Keyrecord::fromSleutel($connection, 'tickertext2');
+    $tickertext3 = Keyrecord::fromSleutel($connection, 'tickertext3');
     $ticker = array ();
-    $ticker [0][0] = 'Don\'t speak Dutch and looking for a job in The Netherlands? We\'re starting a JobGroup on Februari 13. Apply here.';
-    $ticker [0][1] = 'aanmeldeniwin.php';
-    $tickerhtml = '';
-    if (count($ticker) > 0)
+    $i = 0;
+    if ($tickertext1->getWaarde() != '')
     {
-      $tickerhtml .= '<div id="ticker"><ul class="news-list">';
-      foreach ($ticker as $tickertext)
-      {
-        $tickerhtml .= '<li><a href="' . $tickertext[1] .'">' .  $tickertext[0] . '</a></li>';
-      }
-      $tickerhtml .= '</ul></div>';
+      $ticker [$i][0] = $tickertext1->getWaarde();
+      $ticker [$i][1] = '';
+      $i++;
     }
+    if ($tickertext2->getWaarde() != '')
+    {
+      $ticker [$i][0] = $tickertext2->getWaarde();
+      $ticker [$i][1] = '';
+      $i++;
+    }
+    if ($tickertext3->getWaarde() != '')
+    {
+      $ticker [$i][0] = $tickertext3->getWaarde();
+      $ticker [$i][1] = '';
+    }
+  }
+  $tickerhtml = '';
+  if (count($ticker) > 0)
+  {
+    $tickerhtml .= '<div id="ticker"><ul class="news-list">';
+    foreach ($ticker as $tickertext)
+    {
+      $tickerhtml .= '<li><a href="' . $tickertext[1] .'">' .  $tickertext[0] . '</a></li>';
+    }
+    $tickerhtml .= '</ul></div>';
+  }
   ?>
   <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=6161664104c9870012778c90&product=sticky-share-buttons' async='async'></script>
   <!-- <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=616163936df1010013ab946c&product=inline-share-buttons" async="async"></script> -->
@@ -110,22 +138,7 @@ require_once ('class/c_tools.php');
    <div>
   <!-- ======= Hero Section ======= -->
   <?php
-  
-  if (!isset($_SESSION['DOELGROEP'])) $_SESSION['DOELGROEP'] = 'VRW';
   switch ($_SESSION['DOELGROEP']) {
-    case 'WKZ':
-      include ('includes/sect-hero-wkz.php');
-      include ('includes/sect-inleiding-wkz.php');
-      include ('includes/sect-agendabutton.php');
-      include ('includes/sect-pijlers.php');
-      include ('includes/sect-jobgroups.php');
-      include ('includes/sect-vrijws.php');
-      include ('includes/sect-wrkshps.php');
-      include ('includes/sect-agendabutton.php');
-      include ('includes/sect-faq-wkz.php');
-      include ('includes/sect-newsletter.php');
-      include ('includes/sect-contact.php');
-      break;
     case 'SPO':
       include ('includes/sect-hero-sponsors.php');
       include ('includes/sect-newsletter.php');
@@ -154,6 +167,14 @@ require_once ('class/c_tools.php');
       break;
     default:
       include ('includes/sect-hero-wkz.php');
+      include ('includes/sect-inleiding-wkz.php');
+      include ('includes/sect-agendabutton.php');
+      include ('includes/sect-pijlers.php');
+      include ('includes/sect-jobgroups.php');
+      include ('includes/sect-vrijws.php');
+      include ('includes/sect-wrkshps.php');
+      include ('includes/sect-agendabutton.php');
+      include ('includes/sect-faq-wkz.php');
       include ('includes/sect-newsletter.php');
       include ('includes/sect-contact.php');
   }
@@ -167,43 +188,41 @@ require_once ('class/c_tools.php');
     
   
   <script>
-     var ticker = $("#ticker");
-     var t;
-     
-     var li_count = 1;
-     var li_length = $("#ticker ul.news-list li").length;
-               
-     var li = $("#ticker li").first();
-     
-     var runTicker = function(trans_width) {
-       $(li).css({"left":+trans_width+"px"});
-       t = setInterval(function(){
-         if (parseInt($(li).css("left")) > -$(li).width()) {
-           $(li).css({"left":parseInt($(li).css("left")) - 1 + "px","display":"block"});
-         } else {
-           clearInterval(t);
-           trans_width = ticker.width();
-           li = $(li).next();				
-           if(li_count == li_length){
-             li_count = 1;
-             li = $("#ticker li").first();
-             runTicker(trans_width);
-           } else if (li_count < li_length) {
-             li_count++;
-             setTimeout(function(){
-             runTicker(trans_width);
-             },500);					
-           }
-         }
-       },1);	
-     }	
-     $(ticker).hover(function(){
-       clearInterval(t);
-     },
-     function(){
-       runTicker(parseInt($(li).css("left")));
-     });
-     runTicker(ticker.width());
+$(function () {
+    var $ticker  = $("#ticker");
+    var $items   = $("#ticker li");
+    var current  = 0;
+    var paused   = false;
+    var pos      = $ticker.width();
+    var animId;
+    var lastTime = null;
+    var speed    = 120; // pixels per seconde (onafhankelijk van framerate)
+
+  
+    function step(timestamp) {
+      if (!paused) {
+        var delta = lastTime ? (timestamp - lastTime) / 1000 : 0;
+        pos -= speed * delta; // bijv. 60px/s op elk scherm
+        var $li = $items.eq(current);
+        $li.css("transform", "translateX(" + pos + "px)").show();
+  
+        // Volgende item als bijna klaar
+        if (pos < -$li.outerWidth()) {
+          $li.hide();
+          current = (current + 1) % $items.length;
+          pos = $ticker.width();
+        }
+      }
+      lastTime = timestamp;
+      animId = requestAnimationFrame(step);
+    }
+  
+$ticker.hover(
+      function () { paused = true; },
+      function () { paused = false; lastTime = null; } // ← reset
+    );  
+    animId = requestAnimationFrame(step);
+  });
 </script>
  
 </body>

@@ -74,15 +74,54 @@
 </footer><!-- End Footer -->
 
 <div id="preloader"></div>
-<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<!-- <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a> -->
 <!-- START Bootstrap-Cookie-Alert -->
-<div class="alert text-center cookiealert" style="padding-bottom: 300px; opacity: 0.8;" role="alert">
+<div id="cookie-banner" class="cookie-banner">
+  <p>
+	Deze website gebruikt alleen cookies voor analyse en een optimale werking.
+	Door op "Akkoord" te klikken geef je toestemming voor het plaatsen van cookies.
+	<a href="/privacy.php" target="_blank">Lees meer</a>
+  </p>
+  <button id="cookie-accept">Akkoord</button>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+	function loadGA() {
+		var gtagscript = document.createElement('script');
+		gtagscript.src = "https://www.googletagmanager.com/gtag/js?id=G-WV9H1ES71H";
+		gtagscript.async = true;
+		document.head.appendChild(gtagscript);
+		
+		window.dataLayer = window.dataLayer || [];
+		window.gtag = function(){ dataLayer.push(arguments); };
+		window.gtag('js', new Date());
+		window.gtag('config', 'G-WV9H1ES71H');
+	}
+
+  if (localStorage.getItem("cookieConsent") === "true") {
+	loadGA();
+  } else {
+	document.getElementById("cookie-banner").style.display = "block";
+  }
+
+  document.getElementById("cookie-accept").onclick = function() {
+	localStorage.setItem("cookieConsent", "true");
+	document.getElementById("cookie-banner").style.display = "none";
+	loadGA();
+  };
+
+});
+</script>
+
+
+<!-- <div class="alert text-center cookiealert" style="padding-bottom: 300px; opacity: 0.8;" role="alert">
 	<b>Hou je van koekjes?</b> &#x1F36A; JobHulpMaatje gebruikt koekjes voor de beste ervaring op deze website. <a href="/privacy.php">Lees meer</a>
 
 	<button type="button" class="btn btn-primary btn-sm acceptcookies">
 		Ja, graag!
 	</button>
-</div>
+</div> -->
 
 <!-- Vendor JS Files -->
 <script src="/assets/vendor/aos/aos.js"></script>
